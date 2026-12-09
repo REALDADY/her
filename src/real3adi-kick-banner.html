@@ -1,0 +1,105 @@
+<!DOCTYPE html><html><head>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Unbounded:wght@800;900&family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<style>
+:root{--g:#53fc18;--g2:#b6ff8a;--m:#ff2bd6;--c:#16f0ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:3000px;height:335px;overflow:hidden;background:#040605}
+.wrap{position:relative;width:3000px;height:335px;overflow:hidden;
+ background:
+  radial-gradient(ellipse 700px 300px at 50% 55%,rgba(83,252,24,.28),transparent 70%),
+  radial-gradient(ellipse 900px 400px at 8% 120%,rgba(22,240,255,.18),transparent 70%),
+  radial-gradient(ellipse 900px 400px at 92% -20%,rgba(83,252,24,.20),transparent 70%),
+  linear-gradient(180deg,#060a08,#020302)}
+/* ghost typography */
+.ghost{position:absolute;left:-200px;top:-120px;white-space:nowrap;font-family:Anton;font-size:470px;line-height:1;letter-spacing:10px;
+ color:transparent;-webkit-text-stroke:2px rgba(83,252,24,.13);transform:rotate(-6deg)}
+.ghost2{top:auto;bottom:-330px;left:-900px;-webkit-text-stroke:2px rgba(22,240,255,.07)}
+/* halftone edges */
+.dots{position:absolute;top:0;bottom:0;width:900px;background-image:radial-gradient(circle,rgba(83,252,24,.55) 2.2px,transparent 2.8px);background-size:16px 16px}
+.dl{left:0;-webkit-mask-image:linear-gradient(90deg,#000,transparent 85%),linear-gradient(0deg,#000,transparent);-webkit-mask-composite:source-in;opacity:.35}
+.dr{right:0;-webkit-mask-image:linear-gradient(270deg,#000,transparent 85%),linear-gradient(180deg,#000,transparent);-webkit-mask-composite:source-in;opacity:.35}
+/* light beams */
+.beam{position:absolute;top:-100px;height:560px;transform:skewX(-32deg);}
+.b1{left:820px;width:3px;background:linear-gradient(180deg,transparent,var(--g),transparent);box-shadow:0 0 24px var(--g)}
+.b2{left:860px;width:120px;background:linear-gradient(90deg,rgba(83,252,24,.16),transparent)}
+.b3{left:2060px;width:3px;background:linear-gradient(180deg,transparent,var(--g),transparent);box-shadow:0 0 24px var(--g)}
+.b4{left:1960px;width:110px;background:linear-gradient(270deg,rgba(83,252,24,.16),transparent)}
+.b5{left:2140px;width:1px;background:linear-gradient(180deg,transparent,rgba(22,240,255,.8),transparent)}
+.b6{left:760px;width:1px;background:linear-gradient(180deg,transparent,rgba(22,240,255,.8),transparent)}
+/* center plate */
+.plate{position:absolute;left:50%;top:50%;width:1220px;height:228px;transform:translate(-50%,-50%);
+ clip-path:polygon(60px 0,100% 0,calc(100% - 60px) 100%,0 100%);
+ background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(4,8,6,.82) 20%,rgba(4,8,6,.82) 80%,rgba(0,0,0,.2))}
+.plate-line{position:absolute;left:50%;top:50%;width:1220px;height:228px;transform:translate(-50%,-50%)}
+/* name */
+.name{position:absolute;left:0;right:0;top:92px;text-align:center;font-family:Unbounded;font-weight:900;font-size:118px;letter-spacing:4px;line-height:1;font-style:normal}
+.name span{display:inline-block}
+.n-c{color:var(--c);transform:translate(-6px,0);opacity:.75;mix-blend-mode:screen}
+.n-m{color:var(--m);transform:translate(6px,2px);opacity:.75;mix-blend-mode:screen}
+.n-top,.n-bot{color:#f4fff0}
+.n-top{clip-path:inset(0 0 50% 0);text-shadow:-4px 0 rgba(22,240,255,.7),4px 0 rgba(255,43,214,.6),0 0 40px rgba(83,252,24,.45)}
+.n-bot{clip-path:inset(50% 0 0 0);transform:translateX(12px);text-shadow:-4px 0 rgba(22,240,255,.7),4px 0 rgba(255,43,214,.6),0 0 40px rgba(83,252,24,.45)}
+.name i{font-style:normal;color:var(--g);text-shadow:0 0 30px var(--g),0 0 70px rgba(83,252,24,.6)}
+.slice{position:absolute;left:50%;top:150px;width:860px;height:2px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--g),#fff,var(--g),transparent);box-shadow:0 0 14px var(--g)}
+/* kicker + tagline */
+.kicker{position:absolute;left:0;right:0;top:54px;text-align:center;font-family:"JetBrains Mono";font-weight:700;font-size:21px;letter-spacing:9px;color:rgba(230,255,220,.8)}
+.kicker b{display:inline-block;width:12px;height:12px;border-radius:50%;background:#ff2b4a;box-shadow:0 0 14px #ff2b4a;margin-right:14px;vertical-align:1px}
+.kicker em{font-style:normal;color:var(--g)}
+.tag{position:absolute;left:0;right:0;top:238px;text-align:center;font-family:"Space Grotesk";font-weight:700;font-size:28px;letter-spacing:16px;color:#e9f5e4}
+.tag s{text-decoration:none;color:var(--g);margin:0 18px}
+/* HUD */
+.hud{position:absolute;font-family:"JetBrains Mono";font-size:16px;letter-spacing:4px;color:rgba(200,255,180,.55)}
+.bracket{position:absolute;width:34px;height:34px;border-color:var(--g);border-style:solid;filter:drop-shadow(0 0 6px var(--g))}
+.barcode{position:absolute;height:44px;width:180px;background:repeating-linear-gradient(90deg,rgba(220,255,210,.75) 0 3px,transparent 3px 6px,rgba(220,255,210,.75) 6px 7px,transparent 7px 11px,rgba(220,255,210,.75) 11px 16px,transparent 16px 19px)}
+.chev{position:absolute;font-family:Unbounded;font-weight:900;font-size:46px;letter-spacing:-6px;color:var(--g)}
+.chev span:nth-child(1){opacity:.25}.chev span:nth-child(2){opacity:.55}.chev span:nth-child(3){opacity:1;text-shadow:0 0 18px var(--g)}
+.side{position:absolute;font-family:Anton;font-size:64px;letter-spacing:6px;color:#f4fff0;line-height:1}
+.side small{display:block;font-family:"JetBrains Mono";font-size:16px;letter-spacing:6px;color:var(--g);margin-top:10px}
+/* frame + finish */
+.topline,.botline{position:absolute;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent 5%,var(--g) 35%,#eaffdf 50%,var(--g) 65%,transparent 95%);box-shadow:0 0 18px var(--g)}
+.topline{top:0;height:2px;opacity:.7}.botline{bottom:0}
+.ticks{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:1000px;height:10px;background:repeating-linear-gradient(90deg,rgba(83,252,24,.55) 0 2px,transparent 2px 20px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 4px);pointer-events:none}
+.grain{position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.vign{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),transparent 12%,transparent 88%,rgba(0,0,0,.55))}
+</style></head><body><div class="wrap">
+<div class="ghost">REAL3ADI&nbsp;REAL3ADI&nbsp;REAL3ADI</div>
+<div class="ghost ghost2">REAL3ADI&nbsp;REAL3ADI&nbsp;REAL3ADI&nbsp;REAL3ADI</div>
+<div class="dots dl"></div><div class="dots dr"></div>
+<div class="beam b2"></div><div class="beam b1"></div><div class="beam b6"></div>
+<div class="beam b4"></div><div class="beam b3"></div><div class="beam b5"></div>
+
+<div class="plate"></div>
+<svg class="plate-line" viewBox="0 0 1220 228"><defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#53fc18" stop-opacity="0"/><stop offset=".2" stop-color="#53fc18"/><stop offset=".8" stop-color="#53fc18"/><stop offset="1" stop-color="#53fc18" stop-opacity="0"/></linearGradient></defs>
+<polygon points="60,1 1219,1 1160,227 1,227" fill="none" stroke="url(#pg)" stroke-width="2" opacity=".55"/></svg>
+
+<div class="kicker"><b></b>LIVE ON KICK <em>//</em> KICK.COM/REAL3ADI</div>
+<div class="name">
+ <span class="n-top" style="position:absolute;left:0;right:0">REAL<i>3</i>ADI</span>
+ <span class="n-bot" style="position:absolute;left:0;right:0">REAL<i>3</i>ADI</span>
+</div>
+<div class="slice"></div>
+<div class="tag">STREAMS<s>✦</s>VIBES<s>✦</s>SQUAD</div>
+
+<!-- brackets around plate -->
+<div class="bracket" style="left:860px;top:40px;border-width:3px 0 0 3px"></div>
+<div class="bracket" style="right:860px;top:40px;border-width:3px 3px 0 0"></div>
+<div class="bracket" style="left:860px;bottom:40px;border-width:0 0 3px 3px"></div>
+<div class="bracket" style="right:860px;bottom:40px;border-width:0 3px 3px 0"></div>
+
+<!-- left HUD -->
+<div class="side" style="left:300px;top:118px">FOLLOW<small>▸ TAP THE GREEN BUTTON</small></div>
+<div class="chev" style="left:590px;top:128px"><span>›</span><span>›</span><span>›</span></div>
+<div class="barcode" style="left:300px;top:228px;width:150px;height:30px;opacity:.6"></div>
+<div class="hud" style="left:300px;top:70px">CH.01 — R3/ADI</div>
+
+<!-- right HUD -->
+<div class="chev" style="right:590px;top:128px;transform:scaleX(-1)"><span>›</span><span>›</span><span>›</span></div>
+<div class="side" style="right:300px;top:118px;text-align:right">ALERTS ON<small>NEVER MISS A STREAM ◂</small></div>
+<div class="hud" style="right:300px;top:70px;text-align:right">EST. 2026 ● ONLINE</div>
+<div class="hud" style="right:300px;top:234px;text-align:right;color:rgba(83,252,24,.7)">▮▮▮▮▮▮▮▯▯ HYPE 78%</div>
+
+<div class="ticks"></div>
+<div class="topline"></div><div class="botline"></div>
+<div class="vign"></div><div class="scan"></div><div class="grain"></div>
+</div></body></html>
